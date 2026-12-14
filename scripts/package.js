@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const archiver = require("archiver");
+const { ZipArchive } = require("archiver");
 
 const packageJson = require("../package.json");
 const version = packageJson.version;
@@ -21,7 +21,7 @@ const filesToInclude = [
 
 // Create output stream
 const output = fs.createWriteStream(outputFile);
-const archive = archiver("zip", { zlib: { level: 9 } });
+const archive = new ZipArchive({ zlib: { level: 9 } });
 
 output.on("close", () => {
     console.log(
