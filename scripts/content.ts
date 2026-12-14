@@ -259,7 +259,7 @@ class ContinentSnrTracker {
         const regionRegex = /(.*) - (.*) - (.*) - (.*) - (.*)/;
         const snrRegex = /(-?[0-9]+)/;
         const freqRegex = /([0-9]+(?:\.[0-9]+)?)/;
-        const seenNowRegex = /\bnow\b/i;
+        const seenNowRegex = /now/;
         const spotsTable = document.getElementById("id_spots");
         const data: DataRow[] = [];
 
@@ -293,9 +293,9 @@ class ContinentSnrTracker {
             if (row.children.length < 11) continue;
 
             const regionText = regionLink.title.match(regionRegex);
-            const snrText = row.children[7].textContent?.match(snrRegex);
-            const freqText = row.children[4].textContent?.match(freqRegex);
-            const seenText = row.children[10].textContent?.match(seenNowRegex);
+            const freqText = row.children[5].textContent?.match(freqRegex);
+            const snrText = row.children[8].textContent?.match(snrRegex);
+            const seenText = row.children[11].textContent?.match(seenNowRegex);
             let continent = "??";
             let snr = NaN;
             let freq = NaN;
